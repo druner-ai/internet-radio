@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интернет-радио</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <h1>Интернет-радио</h1>
+    <div class="controls">
+        <input type="text" id="search-input" placeholder="Поиск по названию...">
+        <select id="genre-select">
+            <option value="">Все жанры</option>
+        </select>
+        <button class="stop-btn">Stop</button>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="1">
+    </div>
+    <div id="stations-list"></div>
+    <audio id="audio-player" controls></audio>
+
+    <script src="/js/storage.js"></script>
+    <script src="/js/audio.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

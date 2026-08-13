@@ -1,0 +1,4 @@
+body { font-family: sans-serif; margin: 20px; }
+.station { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+.station-name { font-weight: bold; }
+.fav-btn.active { background-color: gold; }
