@@ -30,7 +30,8 @@
 
     // App state
     let allStations = [];
-    let currentStationId = null;
+    let currentStation = null;
+    let currentBitrate = null;
 
     // DOM elements
     const stationListEl = document.getElementById('station-list');
@@ -51,7 +52,6 @@
             allStations = data.stations;
             populateGenreFilter();
             renderStationList(allStations);
-            // Restore last selected station if any
             const lastId = getSelectedStation();
             if (lastId) {
                 const station = allStations.find(s => s.id == lastId);
@@ -92,49 +92,62 @@
         }
         stations.forEach(station => {
             const div = document.createElement('div');
-            div.className = 'station-item' + (currentStationId == station.id ? ' is-active' : '');
+            div.className = 'station-item' + (currentStation && currentStation.id == station.id ? ' is-active' : '');
             div.textContent = station.name;
             div.addEventListener('click', () => selectStation(station));
             stationListEl.appendChild(div);
         });
     }
 
+    function updatePlayButton() {
+        btnPlay.textContent = window.audio.isPlaying() ? '⏸ Pause' : '▶ Play';
+    }
+
+    function playCurrent() {
+        if (!currentStation) return;
+        const bitrate = currentBitrate ||
+            (currentStation.streams && currentStation.streams[0] && currentStation.streams[0].bitrate);
+        window.audio.play(currentStation, bitrate);
+        updatePlayButton();
+    }
+
     function selectStation(station) {
-        currentStationId = station.id;
+        currentStation = station;
         setSelectedStation(station.id);
         nowPlayingTitle.textContent = station.name;
         nowPlayingGenre.textContent = station.genre;
-        // Update station list active state
+
         document.querySelectorAll('.station-item').forEach(el => {
             el.classList.remove('is-active');
             if (el.textContent === station.name) el.classList.add('is-active');
         });
-        // Render quality buttons
+
         renderQualityButtons(station.streams);
-        // Auto-play? Could be added
+        playCurrent();
     }
 
     function renderQualityButtons(streams) {
         qualitySelector.innerHTML = '';
-        const savedBitrate = getSelectedBitrate();
-        // If no streams, disable
         if (!streams || streams.length === 0) return;
+
+        const savedBitrate = getSelectedBitrate();
+        const hasSaved = streams.some(s => Number(s.bitrate) === Number(savedBitrate));
+        currentBitrate = hasSaved ? Number(savedBitrate) : Number(streams[0].bitrate);
 
         streams.forEach(stream => {
             const btn = document.createElement('button');
             btn.className = 'quality-btn';
             btn.textContent = stream.bitrate + ' kbps';
             btn.dataset.bitrate = stream.bitrate;
-            if (savedBitrate && stream.bitrate == savedBitrate) {
-                btn.classList.add('is-active');
-            } else if (!savedBitrate && stream === streams[0]) {
+            if (Number(stream.bitrate) === currentBitrate) {
                 btn.classList.add('is-active');
             }
             btn.addEventListener('click', function() {
+                currentBitrate = Number(stream.bitrate);
                 setSelectedBitrate(stream.bitrate);
                 document.querySelectorAll('.quality-btn').forEach(b => b.classList.remove('is-active'));
                 this.classList.add('is-active');
-                // Could trigger reconnection in audio logic
+                playCurrent();
             });
             qualitySelector.appendChild(btn);
         });
@@ -144,21 +157,27 @@
     searchInput.addEventListener('input', filterStations);
     genreFilter.addEventListener('change', filterStations);
 
-    // Play/Stop controls (basic)
     btnPlay.addEventListener('click', function() {
-        // Play logic using audio.js if implemented
-        // For now placeholder
-        console.log('Play clicked');
+        if (!currentStation) return;
+        if (window.audio.isPlaying()) {
+            window.audio.stop();
+        } else {
+            playCurrent();
+        }
+        updatePlayButton();
     });
+
     btnStop.addEventListener('click', function() {
-        console.log('Stop clicked');
+        window.audio.stop();
+        updatePlayButton();
     });
 
     volumeSlider.addEventListener('input', function() {
-        // Volume logic
+        window.audio.setVolume(Number(this.value) / 100);
     });
 
     // Initialize
     initializeTheme();
+    window.audio.setVolume(Number(volumeSlider.value) / 100);
     loadStations();
 })();
