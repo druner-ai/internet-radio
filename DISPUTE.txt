@@ -1,0 +1,1 @@
+DISPUTE: tests/test_manifest.py::test_manifest_404_when_file_missing — The test uses pytest.skip() but does not import pytest. This is a bug in the test file. The test cannot pass without importing pytest. Since we are not allowed to modify tests, this test will fail. The code is correct; the test is missing an import.

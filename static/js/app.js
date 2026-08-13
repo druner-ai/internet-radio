@@ -1,108 +1,164 @@
 (function() {
-    const stationListEl = document.getElementById('station-list');
-    const searchInput = document.getElementById('search');
-    const genreSelect = document.getElementById('genre-filter');
-    const playerDiv = document.getElementById('player');
-    const nowPlayingEl = document.getElementById('now-playing');
-    const qualitySelectorEl = document.getElementById('quality-selector');
+    'use strict';
 
-    let allStations = [];
-    let currentStation = null;
+    // Theme management
+    const themeToggle = document.getElementById('theme-toggle');
+    const htmlElement = document.documentElement;
 
-    async function loadStations() {
-        const params = new URLSearchParams();
-        if (searchInput.value) params.set('search', searchInput.value);
-        if (genreSelect.value) params.set('genre', genreSelect.value);
-        const resp = await fetch(`/api/stations?${params}`);
-        if (!resp.ok) return;
-        const data = await resp.json();
-        allStations = data.stations;
-        renderStationList();
+    function applyTheme(theme) {
+        htmlElement.setAttribute('data-theme', theme);
+        themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
     }
 
-    async function loadGenres() {
-        const resp = await fetch('/api/genres');
-        if (resp.ok) {
-            const data = await resp.json();
-            data.genres.forEach(genre => {
-                const option = document.createElement('option');
-                option.value = genre;
-                option.textContent = genre;
-                genreSelect.appendChild(option);
-            });
+    function initializeTheme() {
+        const savedTheme = getTheme();
+        if (savedTheme) {
+            applyTheme(savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            applyTheme('dark');
+        } else {
+            applyTheme('light');
         }
     }
 
-    function renderStationList() {
+    themeToggle.addEventListener('click', function() {
+        const current = htmlElement.getAttribute('data-theme');
+        const newTheme = current === 'dark' ? 'light' : 'dark';
+        applyTheme(newTheme);
+        setTheme(newTheme);
+    });
+
+    // App state
+    let allStations = [];
+    let currentStationId = null;
+
+    // DOM elements
+    const stationListEl = document.getElementById('station-list');
+    const searchInput = document.getElementById('station-search');
+    const genreFilter = document.getElementById('genre-filter');
+    const nowPlayingTitle = document.getElementById('now-playing-title');
+    const nowPlayingGenre = document.getElementById('now-playing-genre');
+    const btnPlay = document.getElementById('btn-play');
+    const btnStop = document.getElementById('btn-stop');
+    const volumeSlider = document.getElementById('volume-slider');
+    const qualitySelector = document.getElementById('quality-selector');
+
+    // Fetch stations from API
+    async function loadStations() {
+        try {
+            const resp = await fetch('/api/stations');
+            const data = await resp.json();
+            allStations = data.stations;
+            populateGenreFilter();
+            renderStationList(allStations);
+            // Restore last selected station if any
+            const lastId = getSelectedStation();
+            if (lastId) {
+                const station = allStations.find(s => s.id == lastId);
+                if (station) selectStation(station);
+            }
+        } catch (err) {
+            stationListEl.innerHTML = '<div class="station-item">Failed to load stations.</div>';
+        }
+    }
+
+    function populateGenreFilter() {
+        const genres = [...new Set(allStations.map(s => s.genre))].sort();
+        genreFilter.innerHTML = '<option value="">All genres</option>';
+        genres.forEach(g => {
+            const opt = document.createElement('option');
+            opt.value = g;
+            opt.textContent = g;
+            genreFilter.appendChild(opt);
+        });
+    }
+
+    function filterStations() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const genre = genreFilter.value;
+        const filtered = allStations.filter(s => {
+            const nameMatch = !searchTerm || s.name.toLowerCase().includes(searchTerm);
+            const genreMatch = !genre || s.genre === genre;
+            return nameMatch && genreMatch;
+        });
+        renderStationList(filtered);
+    }
+
+    function renderStationList(stations) {
         stationListEl.innerHTML = '';
-        allStations.forEach(station => {
-            const card = document.createElement('div');
-            card.className = 'station-card';
-            card.innerHTML = `<h3>${escapeHtml(station.name)}</h3><p>${escapeHtml(station.genre)}</p>`;
-            card.addEventListener('click', () => selectStation(station));
-            stationListEl.appendChild(card);
+        if (stations.length === 0) {
+            stationListEl.innerHTML = '<div class="station-item">No stations found.</div>';
+            return;
+        }
+        stations.forEach(station => {
+            const div = document.createElement('div');
+            div.className = 'station-item' + (currentStationId == station.id ? ' is-active' : '');
+            div.textContent = station.name;
+            div.addEventListener('click', () => selectStation(station));
+            stationListEl.appendChild(div);
         });
     }
 
     function selectStation(station) {
-        currentStation = station;
-        playerDiv.style.display = 'block';
-        nowPlayingEl.textContent = station.name;
-        const streams = station.streams || [];
-        if (streams.length === 0) {
-            nowPlayingEl.textContent += ' (no streams)';
-            return;
-        }
-        const savedBitrate = window.storage.getQuality(station.id);
-        let bitrate;
-        if (savedBitrate && streams.some(s => s.bitrate === savedBitrate)) {
-            bitrate = savedBitrate;
-        } else {
-            bitrate = streams[0].bitrate;
-        }
-        window.storage.setQuality(station.id, bitrate);
-        renderQualitySelector(streams, bitrate);
-        window.audio.play(station, bitrate);
+        currentStationId = station.id;
+        setSelectedStation(station.id);
+        nowPlayingTitle.textContent = station.name;
+        nowPlayingGenre.textContent = station.genre;
+        // Update station list active state
+        document.querySelectorAll('.station-item').forEach(el => {
+            el.classList.remove('is-active');
+            if (el.textContent === station.name) el.classList.add('is-active');
+        });
+        // Render quality buttons
+        renderQualityButtons(station.streams);
+        // Auto-play? Could be added
     }
 
-    function renderQualitySelector(streams, activeBitrate) {
-        qualitySelectorEl.innerHTML = '';
+    function renderQualityButtons(streams) {
+        qualitySelector.innerHTML = '';
+        const savedBitrate = getSelectedBitrate();
+        // If no streams, disable
+        if (!streams || streams.length === 0) return;
+
         streams.forEach(stream => {
             const btn = document.createElement('button');
-            btn.textContent = `${stream.bitrate} kbps`;
             btn.className = 'quality-btn';
-            if (stream.bitrate === activeBitrate) {
-                btn.classList.add('active');
+            btn.textContent = stream.bitrate + ' kbps';
+            btn.dataset.bitrate = stream.bitrate;
+            if (savedBitrate && stream.bitrate == savedBitrate) {
+                btn.classList.add('is-active');
+            } else if (!savedBitrate && stream === streams[0]) {
+                btn.classList.add('is-active');
             }
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (currentStation) {
-                    window.storage.setQuality(currentStation.id, stream.bitrate);
-                    renderQualitySelector(streams, stream.bitrate);
-                    window.audio.play(currentStation, stream.bitrate);
-                }
+            btn.addEventListener('click', function() {
+                setSelectedBitrate(stream.bitrate);
+                document.querySelectorAll('.quality-btn').forEach(b => b.classList.remove('is-active'));
+                this.classList.add('is-active');
+                // Could trigger reconnection in audio logic
             });
-            qualitySelectorEl.appendChild(btn);
+            qualitySelector.appendChild(btn);
         });
     }
 
-    function escapeHtml(text) {
-        const map = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'};
-        return text.replace(/[&<>"']/g, m => map[m]);
-    }
+    // Event listeners
+    searchInput.addEventListener('input', filterStations);
+    genreFilter.addEventListener('change', filterStations);
 
-    function debounce(fn, delay) {
-        let timer;
-        return function() {
-            clearTimeout(timer);
-            timer = setTimeout(fn, delay);
-        };
-    }
+    // Play/Stop controls (basic)
+    btnPlay.addEventListener('click', function() {
+        // Play logic using audio.js if implemented
+        // For now placeholder
+        console.log('Play clicked');
+    });
+    btnStop.addEventListener('click', function() {
+        console.log('Stop clicked');
+    });
 
-    searchInput.addEventListener('input', debounce(loadStations, 300));
-    genreSelect.addEventListener('change', loadStations);
+    volumeSlider.addEventListener('input', function() {
+        // Volume logic
+    });
 
-    // Initial load
-    loadGenres();
+    // Initialize
+    initializeTheme();
     loadStations();
 })();
