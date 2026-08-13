@@ -1,29 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
     <title>Internet Radio</title>
-    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-    <div id="app">
-        <h1>Radio Stations</h1>
-        <div id="filters">
-            <input type="text" id="search" placeholder="Search...">
-            <select id="genre-filter">
-                <option value="">All genres</option>
-            </select>
+    <header>
+        <h1>Internet Radio</h1>
+        <button id="theme-toggle" aria-label="Toggle theme">Toggle Theme</button>
+    </header>
+    <main id="app">
+        <div class="controls">
+            <input type="text" id="search" placeholder="Search stations..." aria-label="Search stations">
+            <select id="genre-filter" aria-label="Filter by genre"></select>
+            <select id="bitrate-select" aria-label="Select bitrate"></select>
         </div>
-        <div id="station-list"></div>
-        <div id="player" style="display:none;">
-            <div id="now-playing"></div>
-            <div id="quality-selector"></div>
+        <div id="station-list" class="station-list"></div>
+        <div id="player" class="player">
             <audio id="audio" controls></audio>
         </div>
-    </div>
-    <script src="/static/js/storage.js"></script>
-    <script src="/static/js/audio.js"></script>
-    <script src="/static/js/app.js"></script>
+    </main>
+    <script src="/js/storage.js"></script>
+    <script src="/js/audio.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/theme.js"></script>
 </body>
 </html>

@@ -15,13 +15,12 @@ STATIONS_FILE = os.environ.get("STATIONS_FILE", str(Path(__file__).parent / "sta
 
 @app.get("/api/stations")
 def get_stations(search: str = Query(""), genre: str = Query("")):
-    """Возвращает список радиостанций с фильтрацией по названию и жанру."""
+    """Return list of radio stations with optional search and genre filter."""
     try:
         stations = load_stations(STATIONS_FILE)
     except (FileNotFoundError, ValueError) as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-    # Преобразуем модели в словари для фильтрации и ответа
     station_dicts = [s.model_dump(exclude_none=False) for s in stations]
 
     if search:
@@ -36,7 +35,7 @@ def get_stations(search: str = Query(""), genre: str = Query("")):
 
 @app.get("/api/genres")
 def get_genres():
-    """Возвращает список уникальных жанров в алфавитном порядке."""
+    """Return sorted list of unique genres."""
     try:
         stations = load_stations(STATIONS_FILE)
     except (FileNotFoundError, ValueError) as e:
@@ -46,11 +45,5 @@ def get_genres():
     return {"genres": genres}
 
 
-@app.get("/")
-async def root():
-    """Отдаёт главную HTML-страницу."""
-    return FileResponse(STATIC_DIR / "index.html")
-
-
-# Раздача статических файлов
-app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+# Serve static files (must be after all API routes)
+app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
