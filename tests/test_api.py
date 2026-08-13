@@ -12,7 +12,10 @@ def test_stations_returns_list_with_total(client):
     assert "stations" in d and isinstance(d["stations"], list)
     assert d["total"] == len(d["stations"])
     for s in d["stations"]:
-        assert {"id", "name", "genre", "url", "bitrate"} <= set(s)
+        assert {"id", "name", "genre"} <= set(s)
+        # схема потока: либо url+bitrate (legacy), либо streams (несколько битрейтов)
+        assert ("url" in s and "bitrate" in s) or (
+            "streams" in s and isinstance(s["streams"], list))
 
 
 def test_stations_search_filters_by_name(client):
