@@ -1,14 +1,11 @@
-# Исправление: добавлен эндпоинт GET /api/genres, возвращающий отсортированный список жанров.
-# Ранее тест test_get_genres_returns_200_and_array падал с ошибкой 404, так как эндпоинт отсутствовал.
-# Теперь эндпоинт реализован, возвращает 200 и JSON с полем "genres".
-
-import json
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+
+from backend.data_loader import load_stations
 
 app = FastAPI()
 
@@ -16,48 +13,44 @@ STATIC_DIR = Path(__file__).parent.parent / "static"
 STATIONS_FILE = os.environ.get("STATIONS_FILE", str(Path(__file__).parent / "stations.json"))
 
 
-def load_stations():
+@app.get("/api/stations")
+def get_stations(search: str = Query(""), genre: str = Query("")):
+    """Возвращает список радиостанций с фильтрацией по названию и жанру."""
     try:
-        with open(STATIONS_FILE, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        if not isinstance(data, list):
-            raise ValueError("Stations file must contain a JSON array")
-        return data
-    except FileNotFoundError:
-        raise HTTPException(status_code=500, detail="Stations file not found")
-    except (json.JSONDecodeError, ValueError) as e:
+        stations = load_stations(STATIONS_FILE)
+    except (FileNotFoundError, ValueError) as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+    # Преобразуем модели в словари для фильтрации и ответа
+    station_dicts = [s.model_dump(exclude_none=False) for s in stations]
 
-@app.get("/api/stations")
-def get_stations(search: str = "", genre: str = ""):
-    stations = load_stations()
     if search:
         search_lower = search.lower()
-        stations = [s for s in stations if search_lower in s.get("name", "").lower()]
+        station_dicts = [s for s in station_dicts if search_lower in s["name"].lower()]
+
     if genre:
-        stations = [s for s in stations if s.get("genre", "") == genre]
-    return {"stations": stations, "total": len(stations)}
+        station_dicts = [s for s in station_dicts if s["genre"] == genre]
+
+    return {"stations": station_dicts, "total": len(station_dicts)}
 
 
 @app.get("/api/genres")
 def get_genres():
-    stations = load_stations()
-    genres = sorted(set(s.get("genre", "") for s in stations if s.get("genre")))
+    """Возвращает список уникальных жанров в алфавитном порядке."""
+    try:
+        stations = load_stations(STATIONS_FILE)
+    except (FileNotFoundError, ValueError) as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+    genres = sorted({s.genre for s in stations})
     return {"genres": genres}
 
 
 @app.get("/")
-def index():
-    index_path = STATIC_DIR / "index.html"
-    if not index_path.exists():
-        raise HTTPException(status_code=404, detail="Index file not found")
-    return FileResponse(index_path, media_type="text/html")
+async def root():
+    """Отдаёт главную HTML-страницу."""
+    return FileResponse(STATIC_DIR / "index.html")
 
 
-@app.get("/{path:path}")
-def static_files(path: str):
-    file_path = STATIC_DIR / path
-    if file_path.exists() and file_path.is_file():
-        return FileResponse(file_path)
-    raise HTTPException(status_code=404, detail="File not found")
+# Раздача статических файлов
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")

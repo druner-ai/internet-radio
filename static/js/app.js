@@ -1,107 +1,108 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const stationsList = document.getElementById('stations-list');
-    const searchInput = document.getElementById('search-input');
-    const genreSelect = document.getElementById('genre-select');
-    const stopBtn = document.querySelector('.stop-btn');
-    const volumeSlider = document.getElementById('volume-slider');
+(function() {
+    const stationListEl = document.getElementById('station-list');
+    const searchInput = document.getElementById('search');
+    const genreSelect = document.getElementById('genre-filter');
+    const playerDiv = document.getElementById('player');
+    const nowPlayingEl = document.getElementById('now-playing');
+    const qualitySelectorEl = document.getElementById('quality-selector');
 
     let allStations = [];
+    let currentStation = null;
 
-    // Initialize audio player
-    AudioPlayer.init();
-
-    // Load stations from API
     async function loadStations() {
-        try {
-            const response = await fetch('/api/stations');
-            if (!response.ok) throw new Error('Failed to fetch stations');
-            const data = await response.json();
-            allStations = data.stations;
-            populateGenreFilter();
-            renderStations();
-        } catch (error) {
-            console.error('Error loading stations:', error);
-            stationsList.innerHTML = '<p>Ошибка загрузки станций</p>';
+        const params = new URLSearchParams();
+        if (searchInput.value) params.set('search', searchInput.value);
+        if (genreSelect.value) params.set('genre', genreSelect.value);
+        const resp = await fetch(`/api/stations?${params}`);
+        if (!resp.ok) return;
+        const data = await resp.json();
+        allStations = data.stations;
+        renderStationList();
+    }
+
+    async function loadGenres() {
+        const resp = await fetch('/api/genres');
+        if (resp.ok) {
+            const data = await resp.json();
+            data.genres.forEach(genre => {
+                const option = document.createElement('option');
+                option.value = genre;
+                option.textContent = genre;
+                genreSelect.appendChild(option);
+            });
         }
     }
 
-    function populateGenreFilter() {
-        const genres = [...new Set(allStations.map(s => s.genre))].sort();
-        genreSelect.innerHTML = '<option value="">Все жанры</option>';
-        genres.forEach(genre => {
-            const option = document.createElement('option');
-            option.value = genre;
-            option.textContent = genre;
-            genreSelect.appendChild(option);
+    function renderStationList() {
+        stationListEl.innerHTML = '';
+        allStations.forEach(station => {
+            const card = document.createElement('div');
+            card.className = 'station-card';
+            card.innerHTML = `<h3>${escapeHtml(station.name)}</h3><p>${escapeHtml(station.genre)}</p>`;
+            card.addEventListener('click', () => selectStation(station));
+            stationListEl.appendChild(card);
         });
     }
 
-    function filterStations() {
-        const searchTerm = searchInput.value.toLowerCase();
-        const selectedGenre = genreSelect.value;
-        return allStations.filter(station => {
-            const matchesSearch = !searchTerm || station.name.toLowerCase().includes(searchTerm);
-            const matchesGenre = !selectedGenre || station.genre === selectedGenre;
-            return matchesSearch && matchesGenre;
-        });
-    }
-
-    function renderStations() {
-        const filtered = filterStations();
-        stationsList.innerHTML = '';
-        if (filtered.length === 0) {
-            stationsList.innerHTML = '<p>Станции не найдены</p>';
+    function selectStation(station) {
+        currentStation = station;
+        playerDiv.style.display = 'block';
+        nowPlayingEl.textContent = station.name;
+        const streams = station.streams || [];
+        if (streams.length === 0) {
+            nowPlayingEl.textContent += ' (no streams)';
             return;
         }
-        filtered.forEach(station => {
-            const div = document.createElement('div');
-            div.className = 'station';
-            div.setAttribute('data-station-id', station.id);
-            div.innerHTML = `
-                <span class="station-name">${escapeHtml(station.name)}</span>
-                <span class="station-genre">${escapeHtml(station.genre)}</span>
-                <button class="play-btn">Play</button>
-                <button class="fav-btn ${Storage.isFavorite(station.id) ? 'active' : ''}">Favorite</button>
-            `;
-            stationsList.appendChild(div);
+        const savedBitrate = window.storage.getQuality(station.id);
+        let bitrate;
+        if (savedBitrate && streams.some(s => s.bitrate === savedBitrate)) {
+            bitrate = savedBitrate;
+        } else {
+            bitrate = streams[0].bitrate;
+        }
+        window.storage.setQuality(station.id, bitrate);
+        renderQualitySelector(streams, bitrate);
+        window.audio.play(station, bitrate);
+    }
 
-            // Add event listeners
-            const playBtn = div.querySelector('.play-btn');
-            playBtn.addEventListener('click', () => {
-                AudioPlayer.play(station.url);
-            });
-
-            const favBtn = div.querySelector('.fav-btn');
-            favBtn.addEventListener('click', () => {
-                if (Storage.isFavorite(station.id)) {
-                    Storage.removeFavorite(station.id);
-                    favBtn.classList.remove('active');
-                } else {
-                    Storage.addFavorite(station.id);
-                    favBtn.classList.add('active');
+    function renderQualitySelector(streams, activeBitrate) {
+        qualitySelectorEl.innerHTML = '';
+        streams.forEach(stream => {
+            const btn = document.createElement('button');
+            btn.textContent = `${stream.bitrate} kbps`;
+            btn.className = 'quality-btn';
+            if (stream.bitrate === activeBitrate) {
+                btn.classList.add('active');
+            }
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (currentStation) {
+                    window.storage.setQuality(currentStation.id, stream.bitrate);
+                    renderQualitySelector(streams, stream.bitrate);
+                    window.audio.play(currentStation, stream.bitrate);
                 }
             });
+            qualitySelectorEl.appendChild(btn);
         });
     }
 
     function escapeHtml(text) {
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
+        const map = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'};
+        return text.replace(/[&<>"']/g, m => map[m]);
     }
 
-    // Event listeners for controls
-    searchInput.addEventListener('input', renderStations);
-    genreSelect.addEventListener('change', renderStations);
+    function debounce(fn, delay) {
+        let timer;
+        return function() {
+            clearTimeout(timer);
+            timer = setTimeout(fn, delay);
+        };
+    }
 
-    stopBtn.addEventListener('click', () => {
-        AudioPlayer.stop();
-    });
-
-    volumeSlider.addEventListener('input', (e) => {
-        AudioPlayer.setVolume(e.target.value);
-    });
+    searchInput.addEventListener('input', debounce(loadStations, 300));
+    genreSelect.addEventListener('change', loadStations);
 
     // Initial load
+    loadGenres();
     loadStations();
-});
+})();

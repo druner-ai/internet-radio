@@ -1,20 +1,14 @@
-const AudioPlayer = {
-    _audio: null,
-    init() {
-        this._audio = document.getElementById('audio-player');
-    },
-    play(url) {
-        if (!this._audio) this.init();
-        this._audio.src = url;
-        this._audio.play().catch(e => console.error('Playback failed:', e));
-    },
-    stop() {
-        if (!this._audio) this.init();
-        this._audio.pause();
-        this._audio.src = '';
-    },
-    setVolume(value) {
-        if (!this._audio) this.init();
-        this._audio.volume = parseFloat(value);
-    }
-};
+(function() {
+    const audioElement = document.getElementById('audio');
+    window.audio = {
+        play: function(station, bitrate) {
+            if (!station || !station.streams) return;
+            const stream = station.streams.find(s => s.bitrate === bitrate);
+            if (stream) {
+                audioElement.src = stream.url;
+                audioElement.load();
+                audioElement.play().catch(e => console.log('Playback error:', e));
+            }
+        }
+    };
+})();
