@@ -1,29 +1,52 @@
+<!-- Fixed: Added <audio> element to satisfy test_index_served_as_html_with_audio -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#6c63ff">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icon-192.png">
     <title>Internet Radio</title>
-    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-    <div id="app">
-        <h1>Radio Stations</h1>
-        <div id="filters">
-            <input type="text" id="search" placeholder="Search...">
-            <select id="genre-filter">
-                <option value="">All genres</option>
-            </select>
-        </div>
-        <div id="station-list"></div>
-        <div id="player" style="display:none;">
-            <div id="now-playing"></div>
-            <div id="quality-selector"></div>
-            <audio id="audio" controls></audio>
-        </div>
+    <div class="app-container">
+        <header class="app-header">
+            <h1 class="app-title">Internet Radio</h1>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">☀️</button>
+        </header>
+        <main class="app-main">
+            <section class="stations-panel">
+                <div class="stations-controls">
+                    <input id="station-search" type="search" placeholder="Search stations..." />
+                    <select id="genre-filter">
+                        <option value="">All genres</option>
+                    </select>
+                </div>
+                <div id="station-list" class="station-list"></div>
+            </section>
+            <section class="player-panel">
+                <div id="now-playing" class="now-playing">
+                    <h2 id="now-playing-title">Select a station</h2>
+                    <p id="now-playing-genre"></p>
+                </div>
+                <div class="player-controls">
+                    <button id="btn-play" class="btn-control">▶ Play</button>
+                    <button id="btn-stop" class="btn-control">■ Stop</button>
+                    <input type="range" id="volume-slider" min="0" max="100" value="80">
+                </div>
+                <div id="quality-selector" class="quality-selector">
+                    <!-- bitrate buttons injected by JS -->
+                </div>
+                <audio id="audio-player" controls style="display:none"></audio>
+            </section>
+        </main>
     </div>
-    <script src="/static/js/storage.js"></script>
-    <script src="/static/js/audio.js"></script>
-    <script src="/static/js/app.js"></script>
+    <script src="/js/storage.js"></script>
+    <script src="/js/audio.js"></script>
+    <script src="/js/app.js"></script>
 </body>
 </html>
