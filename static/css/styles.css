@@ -1,4 +1,13 @@
-body { font-family: sans-serif; margin: 20px; }
-.station { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
-.station-name { font-weight: bold; }
-.fav-btn.active { background-color: gold; }
+body { font-family: sans-serif; margin: 20px; background: #f5f5f5; }
+#app { max-width: 600px; margin: 0 auto; }
+#filters { margin-bottom: 20px; }
+#filters input, #filters select { padding: 8px; width: 100%; box-sizing: border-box; margin-bottom: 10px; }
+.station-card { background: white; padding: 15px; margin-bottom: 10px; border-radius: 5px; cursor: pointer; }
+.station-card:hover { background: #e0e0e0; }
+.station-card h3 { margin: 0 0 5px; }
+.station-card p { margin: 0; color: #666; }
+#player { background: white; padding: 15px; border-radius: 5px; margin-top: 20px; }
+#now-playing { font-weight: bold; margin-bottom: 10px; }
+#quality-selector { margin-bottom: 10px; }
+.quality-btn { padding: 5px 10px; margin-right: 5px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+.quality-btn.active { background: #4CAF50; color: white; border-color: #4CAF50; }

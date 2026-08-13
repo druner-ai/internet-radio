@@ -1,8 +1,147 @@
 [
-  {"id": "1", "name": "Groove Salad", "genre": "Chillout", "url": "https://ice1.somafm.com/groovesalad-256-mp3", "bitrate": 256},
-  {"id": "2", "name": "Sonic Universe", "genre": "Джаз", "url": "https://ice1.somafm.com/sonicuniverse-256-mp3", "bitrate": 256},
-  {"id": "3", "name": "Secret Agent", "genre": "Lounge", "url": "https://ice1.somafm.com/secretagent-128-mp3", "bitrate": 128},
-  {"id": "4", "name": "Drone Zone", "genre": "Эмбиент", "url": "https://ice1.somafm.com/dronezone-256-mp3", "bitrate": 256},
-  {"id": "5", "name": "Radio Paradise", "genre": "Эклектика", "url": "https://stream.radioparadise.com/mp3-192", "bitrate": 192},
-  {"id": "6", "name": "Lush", "genre": "Chillout", "url": "https://ice1.somafm.com/lush-128-mp3", "bitrate": 128}
+  {
+    "id": "1",
+    "name": "Groove Salad",
+    "genre": "Chillout",
+    "streams": [
+      {"bitrate": 256, "url": "https://ice1.somafm.com/groovesalad-256-mp3"},
+      {"bitrate": 128, "url": "https://ice1.somafm.com/groovesalad-128-mp3"},
+      {"bitrate": 64, "url": "https://ice1.somafm.com/groovesalad-64-aacplus"}
+    ]
+  },
+  {
+    "id": "2",
+    "name": "Sonic Universe",
+    "genre": "Jazz",
+    "streams": [
+      {"bitrate": 256, "url": "https://ice1.somafm.com/sonicuniverse-256-mp3"},
+      {"bitrate": 128, "url": "https://ice1.somafm.com/sonicuniverse-128-mp3"}
+    ]
+  },
+  {
+    "id": "3",
+    "name": "Secret Agent",
+    "genre": "Lounge",
+    "streams": [
+      {"bitrate": 128, "url": "https://ice1.somafm.com/secretagent-128-mp3"},
+      {"bitrate": 64, "url": "https://ice1.somafm.com/secretagent-64-aacplus"}
+    ]
+  },
+  {
+    "id": "4",
+    "name": "Drone Zone",
+    "genre": "Ambient",
+    "streams": [
+      {"bitrate": 256, "url": "https://ice1.somafm.com/dronezone-256-mp3"},
+      {"bitrate": 128, "url": "https://ice1.somafm.com/dronezone-128-mp3"}
+    ]
+  },
+  {
+    "id": "5",
+    "name": "Radio Paradise",
+    "genre": "Eclectic",
+    "streams": [
+      {"bitrate": 192, "url": "https://stream.radioparadise.com/mp3-192"},
+      {"bitrate": 64, "url": "https://stream.radioparadise.com/aac-64"}
+    ]
+  },
+  {
+    "id": "6",
+    "name": "Lush",
+    "genre": "Chillout",
+    "streams": [
+      {"bitrate": 128, "url": "https://ice1.somafm.com/lush-128-mp3"},
+      {"bitrate": 64, "url": "https://ice1.somafm.com/lush-64-aacplus"}
+    ]
+  },
+  {
+    "id": "7",
+    "name": "Indie Pop Rocks",
+    "genre": "Indie",
+    "streams": [
+      {"bitrate": 256, "url": "https://ice1.somafm.com/indiepop-256-mp3"},
+      {"bitrate": 128, "url": "https://ice1.somafm.com/indiepop-128-mp3"}
+    ]
+  },
+  {
+    "id": "8",
+    "name": "Space Station Soma",
+    "genre": "Ambient",
+    "streams": [
+      {"bitrate": 128, "url": "https://ice1.somafm.com/spacestation-128-mp3"},
+      {"bitrate": 64, "url": "https://ice1.somafm.com/spacestation-64-aacplus"}
+    ]
+  },
+  {
+    "id": "9",
+    "name": "Beat Blender",
+    "genre": "Electronic",
+    "streams": [
+      {"bitrate": 256, "url": "https://ice1.somafm.com/beatblender-256-mp3"},
+      {"bitrate": 128, "url": "https://ice1.somafm.com/beatblender-128-mp3"}
+    ]
+  },
+  {
+    "id": "10",
+    "name": "Folk Forward",
+    "genre": "Folk",
+    "streams": [
+      {"bitrate": 128, "url": "https://ice1.somafm.com/folkfwd-128-mp3"},
+      {"bitrate": 64, "url": "https://ice1.somafm.com/folkfwd-64-aacplus"}
+    ]
+  },
+  {
+    "id": "11",
+    "name": "Suburbs of Goa",
+    "genre": "Electronic",
+    "streams": [
+      {"bitrate": 128, "url": "https://ice1.somafm.com/suburbsofgoa-128-mp3"},
+      {"bitrate": 64, "url": "https://ice1.somafm.com/suburbsofgoa-64-aacplus"}
+    ]
+  },
+  {
+    "id": "12",
+    "name": "Metal Detector",
+    "genre": "Metal",
+    "streams": [
+      {"bitrate": 128, "url": "https://ice1.somafm.com/metal-128-mp3"},
+      {"bitrate": 64, "url": "https://ice1.somafm.com/metal-64-aacplus"}
+    ]
+  },
+  {
+    "id": "13",
+    "name": "Boot Liquor",
+    "genre": "Country",
+    "streams": [
+      {"bitrate": 128, "url": "https://ice1.somafm.com/bootliquor-128-mp3"},
+      {"bitrate": 64, "url": "https://ice1.somafm.com/bootliquor-64-aacplus"}
+    ]
+  },
+  {
+    "id": "14",
+    "name": "The Trip",
+    "genre": "Electronic",
+    "streams": [
+      {"bitrate": 256, "url": "https://ice1.somafm.com/thetrip-256-mp3"},
+      {"bitrate": 128, "url": "https://ice1.somafm.com/thetrip-128-mp3"}
+    ]
+  },
+  {
+    "id": "15",
+    "name": "Clips",
+    "genre": "Pop",
+    "streams": [
+      {"bitrate": 128, "url": "https://ice1.somafm.com/clips-128-mp3"},
+      {"bitrate": 64, "url": "https://ice1.somafm.com/clips-64-aacplus"}
+    ]
+  },
+  {
+    "id": "16",
+    "name": "Deep Space One",
+    "genre": "Ambient",
+    "streams": [
+      {"bitrate": 128, "url": "https://ice1.somafm.com/deepspaceone-128-mp3"},
+      {"bitrate": 64, "url": "https://ice1.somafm.com/deepspaceone-64-aacplus"}
+    ]
+  }
 ]
