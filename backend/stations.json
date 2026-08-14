@@ -4,144 +4,387 @@
     "name": "Groove Salad",
     "genre": "Chillout",
     "streams": [
-      {"bitrate": 256, "url": "https://ice1.somafm.com/groovesalad-256-mp3"},
-      {"bitrate": 128, "url": "https://ice1.somafm.com/groovesalad-128-mp3"},
-      {"bitrate": 64, "url": "https://ice1.somafm.com/groovesalad-64-aacplus"}
-    ]
+      {
+        "bitrate": 256,
+        "url": "https://ice1.somafm.com/groovesalad-256-mp3"
+      },
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/groovesalad-128-mp3"
+      }
+    ],
+    "description": "A nicely chilled plate of ambient/downtempo beats."
   },
   {
     "id": "2",
     "name": "Sonic Universe",
     "genre": "Jazz",
     "streams": [
-      {"bitrate": 256, "url": "https://ice1.somafm.com/sonicuniverse-256-mp3"},
-      {"bitrate": 128, "url": "https://ice1.somafm.com/sonicuniverse-128-mp3"}
-    ]
+      {
+        "bitrate": 256,
+        "url": "https://ice1.somafm.com/sonicuniverse-256-mp3"
+      },
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/sonicuniverse-128-mp3"
+      }
+    ],
+    "description": "Nu jazz and avant-garde."
   },
   {
     "id": "3",
     "name": "Secret Agent",
     "genre": "Lounge",
     "streams": [
-      {"bitrate": 128, "url": "https://ice1.somafm.com/secretagent-128-mp3"},
-      {"bitrate": 64, "url": "https://ice1.somafm.com/secretagent-64-aacplus"}
-    ]
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/secretagent-128-mp3"
+      }
+    ],
+    "description": "The soundtrack for your stylish, mysterious, dangerous life."
   },
   {
     "id": "4",
     "name": "Drone Zone",
     "genre": "Ambient",
     "streams": [
-      {"bitrate": 256, "url": "https://ice1.somafm.com/dronezone-256-mp3"},
-      {"bitrate": 128, "url": "https://ice1.somafm.com/dronezone-128-mp3"}
-    ]
+      {
+        "bitrate": 256,
+        "url": "https://ice1.somafm.com/dronezone-256-mp3"
+      },
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/dronezone-128-mp3"
+      }
+    ],
+    "description": "Served best chilled, safe with most medications."
   },
   {
     "id": "5",
     "name": "Radio Paradise",
     "genre": "Eclectic",
     "streams": [
-      {"bitrate": 192, "url": "https://stream.radioparadise.com/mp3-192"},
-      {"bitrate": 64, "url": "https://stream.radioparadise.com/aac-64"}
-    ]
+      {
+        "bitrate": 192,
+        "url": "https://stream.radioparadise.com/mp3-192"
+      },
+      {
+        "bitrate": 64,
+        "url": "https://stream.radioparadise.com/aac-64"
+      }
+    ],
+    "description": "Eclectic mix of rock, world and electronic music."
   },
   {
     "id": "6",
     "name": "Lush",
     "genre": "Chillout",
     "streams": [
-      {"bitrate": 128, "url": "https://ice1.somafm.com/lush-128-mp3"},
-      {"bitrate": 64, "url": "https://ice1.somafm.com/lush-64-aacplus"}
-    ]
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/lush-128-mp3"
+      }
+    ],
+    "description": "Smooth electronica and vocal chillout."
   },
   {
     "id": "7",
     "name": "Indie Pop Rocks",
     "genre": "Indie",
     "streams": [
-      {"bitrate": 256, "url": "https://ice1.somafm.com/indiepop-256-mp3"},
-      {"bitrate": 128, "url": "https://ice1.somafm.com/indiepop-128-mp3"}
-    ]
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/indiepop-128-mp3"
+      }
+    ],
+    "description": "Indie pop and rock."
   },
   {
     "id": "8",
     "name": "Space Station Soma",
     "genre": "Ambient",
     "streams": [
-      {"bitrate": 128, "url": "https://ice1.somafm.com/spacestation-128-mp3"},
-      {"bitrate": 64, "url": "https://ice1.somafm.com/spacestation-64-aacplus"}
-    ]
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/spacestation-128-mp3"
+      }
+    ],
+    "description": "Tune in to the ambient sounds of space."
   },
   {
     "id": "9",
     "name": "Beat Blender",
     "genre": "Electronic",
     "streams": [
-      {"bitrate": 256, "url": "https://ice1.somafm.com/beatblender-256-mp3"},
-      {"bitrate": 128, "url": "https://ice1.somafm.com/beatblender-128-mp3"}
-    ]
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/beatblender-128-mp3"
+      }
+    ],
+    "description": "Deep house and nu-jazz."
   },
   {
     "id": "10",
     "name": "Folk Forward",
     "genre": "Folk",
     "streams": [
-      {"bitrate": 128, "url": "https://ice1.somafm.com/folkfwd-128-mp3"},
-      {"bitrate": 64, "url": "https://ice1.somafm.com/folkfwd-64-aacplus"}
-    ]
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/folkfwd-128-mp3"
+      }
+    ],
+    "description": "Indie folk and acoustic."
   },
   {
     "id": "11",
     "name": "Suburbs of Goa",
     "genre": "Electronic",
     "streams": [
-      {"bitrate": 128, "url": "https://ice1.somafm.com/suburbsofgoa-128-mp3"},
-      {"bitrate": 64, "url": "https://ice1.somafm.com/suburbsofgoa-64-aacplus"}
-    ]
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/suburbsofgoa-128-mp3"
+      }
+    ],
+    "description": "World music and downtempo."
   },
   {
     "id": "12",
     "name": "Metal Detector",
     "genre": "Metal",
     "streams": [
-      {"bitrate": 128, "url": "https://ice1.somafm.com/metal-128-mp3"},
-      {"bitrate": 64, "url": "https://ice1.somafm.com/metal-64-aacplus"}
-    ]
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/metal-128-mp3"
+      }
+    ],
+    "description": "Heavy metal."
   },
   {
     "id": "13",
     "name": "Boot Liquor",
     "genre": "Country",
     "streams": [
-      {"bitrate": 128, "url": "https://ice1.somafm.com/bootliquor-128-mp3"},
-      {"bitrate": 64, "url": "https://ice1.somafm.com/bootliquor-64-aacplus"}
-    ]
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/bootliquor-128-mp3"
+      }
+    ],
+    "description": "Americana and roots music."
   },
   {
     "id": "14",
     "name": "The Trip",
     "genre": "Electronic",
     "streams": [
-      {"bitrate": 256, "url": "https://ice1.somafm.com/thetrip-256-mp3"},
-      {"bitrate": 128, "url": "https://ice1.somafm.com/thetrip-128-mp3"}
-    ]
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/thetrip-128-mp3"
+      }
+    ],
+    "description": "Progressive house and trance."
   },
   {
     "id": "15",
-    "name": "Clips",
-    "genre": "Pop",
+    "name": "Cliqhop",
+    "genre": "Electronic",
     "streams": [
-      {"bitrate": 128, "url": "https://ice1.somafm.com/clips-128-mp3"},
-      {"bitrate": 64, "url": "https://ice1.somafm.com/clips-64-aacplus"}
-    ]
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/cliqhop-128-mp3"
+      }
+    ],
+    "description": "IDM and glitch, commercial-free."
   },
   {
     "id": "16",
     "name": "Deep Space One",
     "genre": "Ambient",
     "streams": [
-      {"bitrate": 128, "url": "https://ice1.somafm.com/deepspaceone-128-mp3"},
-      {"bitrate": 64, "url": "https://ice1.somafm.com/deepspaceone-64-aacplus"}
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/deepspaceone-128-mp3"
+      }
+    ],
+    "description": "Deep ambient."
+  },
+  {
+    "id": "17",
+    "name": "Mission Control",
+    "genre": "Ambient",
+    "description": "Celebrating NASA's mission control audio.",
+    "streams": [
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/missioncontrol-128-mp3"
+      }
+    ]
+  },
+  {
+    "id": "18",
+    "name": "Digitalis",
+    "genre": "Ambient",
+    "description": "Digitally affected analog rock.",
+    "streams": [
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/digitalis-128-mp3"
+      }
+    ]
+  },
+  {
+    "id": "19",
+    "name": "Fluid",
+    "genre": "Chillout",
+    "description": "Downtempo and chillout.",
+    "streams": [
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/fluid-128-mp3"
+      }
+    ]
+  },
+  {
+    "id": "20",
+    "name": "Brfm",
+    "genre": "Rock",
+    "description": "Eclectic rock.",
+    "streams": [
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/brfm-128-mp3"
+      }
+    ]
+  },
+  {
+    "id": "21",
+    "name": "Covers",
+    "genre": "Rock",
+    "description": "Only covers.",
+    "streams": [
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/covers-128-mp3"
+      }
+    ]
+  },
+  {
+    "id": "22",
+    "name": "Defcon",
+    "genre": "Electronic",
+    "description": "Industrial and dark electronic.",
+    "streams": [
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/defcon-128-mp3"
+      }
+    ]
+  },
+  {
+    "id": "23",
+    "name": "Doomed",
+    "genre": "Rock",
+    "description": "Stoner rock and doom metal.",
+    "streams": [
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/doomed-128-mp3"
+      }
+    ]
+  },
+  {
+    "id": "24",
+    "name": "Dub Step Beyond",
+    "genre": "Electronic",
+    "description": "Dubstep and bass music.",
+    "streams": [
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/dubstep-128-mp3"
+      }
+    ]
+  },
+  {
+    "id": "25",
+    "name": "Groove Salad Classic",
+    "genre": "Chillout",
+    "description": "Classic chillout.",
+    "streams": [
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/gsclassic-128-mp3"
+      }
+    ]
+  },
+  {
+    "id": "26",
+    "name": "Heavyweight",
+    "genre": "Rock",
+    "description": "Hard rock and metal.",
+    "streams": [
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/reggae-128-mp3"
+      }
+    ]
+  },
+  {
+    "id": "27",
+    "name": "Illinois Street Lounge",
+    "genre": "Jazz",
+    "description": "Lounge and exotica.",
+    "streams": [
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/illstreet-128-mp3"
+      }
+    ]
+  },
+  {
+    "id": "28",
+    "name": "Poptron",
+    "genre": "Electronic",
+    "description": "Electropop and synthpop.",
+    "streams": [
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/poptron-128-mp3"
+      }
+    ]
+  },
+  {
+    "id": "29",
+    "name": "Seven Inch",
+    "genre": "Rock",
+    "description": "Punk and indie.",
+    "streams": [
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/7soul-128-mp3"
+      }
+    ]
+  },
+  {
+    "id": "30",
+    "name": "U80",
+    "genre": "Electronic",
+    "description": "Electronic and experimental.",
+    "streams": [
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/u80s-128-mp3"
+      }
+    ]
+  },
+  {
+    "id": "31",
+    "name": "Xmas in Frisko",
+    "genre": "Holiday",
+    "description": "Christmas music.",
+    "streams": [
+      {
+        "bitrate": 128,
+        "url": "https://ice1.somafm.com/xmasinfrisko-128-mp3"
+      }
     ]
   }
 ]

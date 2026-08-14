@@ -39,9 +39,12 @@
     const genreFilter = document.getElementById('genre-filter');
     const nowPlayingTitle = document.getElementById('now-playing-title');
     const nowPlayingGenre = document.getElementById('now-playing-genre');
+    const nowPlayingDescription = document.getElementById('now-playing-description');
     const btnPlay = document.getElementById('btn-play');
     const btnStop = document.getElementById('btn-stop');
     const volumeSlider = document.getElementById('volume-slider');
+    const volumeValue = document.getElementById('volume-value');
+    const btnMute = document.getElementById('btn-mute');
     const qualitySelector = document.getElementById('quality-selector');
 
     // Fetch stations from API
@@ -93,7 +96,16 @@
         stations.forEach(station => {
             const div = document.createElement('div');
             div.className = 'station-item' + (currentStation && currentStation.id == station.id ? ' is-active' : '');
-            div.textContent = station.name;
+            const nameEl = document.createElement('div');
+            nameEl.className = 'station-item-name';
+            nameEl.textContent = station.name;
+            div.appendChild(nameEl);
+            if (station.description) {
+                const descEl = document.createElement('div');
+                descEl.className = 'station-item-desc';
+                descEl.textContent = station.description;
+                div.appendChild(descEl);
+            }
             div.addEventListener('click', () => selectStation(station));
             stationListEl.appendChild(div);
         });
@@ -116,10 +128,11 @@
         setSelectedStation(station.id);
         nowPlayingTitle.textContent = station.name;
         nowPlayingGenre.textContent = station.genre;
+        nowPlayingDescription.textContent = station.description || '';
 
         document.querySelectorAll('.station-item').forEach(el => {
             el.classList.remove('is-active');
-            if (el.textContent === station.name) el.classList.add('is-active');
+            if (el.textContent.includes(station.name)) el.classList.add('is-active');
         });
 
         renderQualityButtons(station.streams);
@@ -174,10 +187,20 @@
 
     volumeSlider.addEventListener('input', function() {
         window.audio.setVolume(Number(this.value) / 100);
+        volumeValue.textContent = this.value + '%';
+    });
+
+    btnMute.addEventListener('click', function() {
+        const muted = window.audio.toggleMute();
+        btnMute.textContent = muted ? '🔇' : '🔊';
+        volumeValue.textContent = muted ? '0%' : (volumeSlider.value + '%');
     });
 
     // Initialize — loadStations ВСЕГДА вызывается, даже если тема/громкость упали
     try { initializeTheme(); } catch (e) { console.log('theme init error:', e); }
-    try { window.audio.setVolume(Number(volumeSlider.value) / 100); } catch (e) { console.log('volume error:', e); }
+    try {
+        window.audio.setVolume(Number(volumeSlider.value) / 100);
+        volumeValue.textContent = volumeSlider.value + '%';
+    } catch (e) { console.log('volume error:', e); }
     loadStations();
 })();

@@ -169,6 +169,23 @@ html, body {
   color: white;
 }
 
+.station-item-name {
+  font-weight: 500;
+}
+
+.station-item-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.station-item.is-active .station-item-desc {
+  color: rgba(255, 255, 255, 0.8);
+}
+
 .player-panel {
   display: flex;
   flex-direction: column;
@@ -187,11 +204,37 @@ html, body {
   color: var(--color-text-muted);
 }
 
+.now-playing-description {
+  margin-top: var(--space-xs);
+  font-size: var(--font-size-sm);
+}
+
 .player-controls {
   margin-top: var(--space-md);
   display: flex;
   gap: var(--space-sm);
   align-items: center;
+  flex-wrap: wrap;
+}
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--font-size-sm);
+}
+
+.volume-control input[type="range"] {
+  width: 90px;
+}
+
+.btn-mute {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  padding: 2px 6px;
 }
 
 .btn-control {
