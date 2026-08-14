@@ -176,8 +176,8 @@
         window.audio.setVolume(Number(this.value) / 100);
     });
 
-    // Initialize
-    initializeTheme();
-    window.audio.setVolume(Number(volumeSlider.value) / 100);
+    // Initialize — loadStations ВСЕГДА вызывается, даже если тема/громкость упали
+    try { initializeTheme(); } catch (e) { console.log('theme init error:', e); }
+    try { window.audio.setVolume(Number(volumeSlider.value) / 100); } catch (e) { console.log('volume error:', e); }
     loadStations();
 })();
